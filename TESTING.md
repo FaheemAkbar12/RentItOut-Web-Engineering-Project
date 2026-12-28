@@ -81,3 +81,41 @@ Available rides should display their saved information.
 | TC-03 | Form Validation | Not tested |
 | TC-04 | Publish Ride | Not tested |
 | TC-05 | Browse Rides | Not tested |
+
+## 5. Backend API Testing
+
+### TC-06 — Backend Health Check
+
+- Start the backend using npm run dev.
+- Visit http://localhost:5000/health.
+- Verify HTTP status 200 and a success response.
+
+## 6. Responsive Design Testing
+
+### TC-07 — Cross-device Compatibility
+
+| Device | Resolution |
+|--------|------------|
+| Mobile | 375 × 667 |
+| Tablet | 768 × 1024 |
+| Desktop | 1920 × 1080 |
+
+Expected Result:
+All navigation elements and forms remain accessible
+without unintended horizontal scrolling.
+
+## 7. Data Persistence Testing
+
+### TC-08 — LocalStorage Verification
+
+- Create a rental listing.
+- Refresh the browser.
+- Check whether the listing remains available.
+
+## 8. Additional Test Results
+
+| Test ID | Feature | Status |
+|---------|---------|--------|
+| TC-06 | API Health | Not tested |
+| TC-07 | Responsive Design | Not tested |
+| TC-08 | Data Persistence | Not tested |
