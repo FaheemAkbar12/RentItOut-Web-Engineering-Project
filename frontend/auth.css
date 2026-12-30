@@ -571,3 +571,10 @@ main {
     gap: 10px;
   }
 }
+
+body > footer {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 0 20px;
+}
