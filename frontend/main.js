@@ -6,7 +6,7 @@ import { dashboard } from "./dashboard.js";
 const page = document.body.dataset.page;
 const titles = {
   home: "Rent Anything, Go Anywhere",
-  index: "Rent Anything, Go Anywhere",
+  index: "Rent gear and share rides in Pakistan",
   itemlisting: "Rentals",
   itemdetail: "Rental details",
   travel: "Travel Buddy",
@@ -31,8 +31,7 @@ async function start() {
     main.innerHTML = '<h1>Page not found</h1><a href="/">Return home</a>';
     return;
   }
-  const home = ["index", "home"].includes(page);
-  if (home) (await import("./home.js")).homepage();
+  if (page === "home") (await import("./home.js")).homepage();
   if (page === "itemlisting") (await import("./rentals.js")).rentals();
   if (page === "travel") (await import("./travel.js")).travel();
   await auth();
@@ -97,6 +96,10 @@ async function start() {
   if (page.endsWith("detail")) return detail(user);
 }
 start().catch((e) => {
+  if (page === "index") {
+    accountNav();
+    return;
+  }
   if (main.matches(".market-home,.rentals-page")) {
     toast(e.message);
     return;

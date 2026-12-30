@@ -12,6 +12,14 @@ for (const width of [375, 768, 1440])
       }),
     );
     await page.goto("/");
+    await expect(page.locator(".welcome h1")).toContainText("Rent the gear");
+    await expect(page.locator(".categories a")).toHaveCount(4);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    if (process.env.LANDING_PREVIEW)
+      await page.screenshot({ path: "test-results/landing" + width + ".png" });
+    await page.getByText("Explore marketplace", { exact: false }).click();
     await expect(
       page.getByText("No rental items available yet."),
     ).toBeVisible();

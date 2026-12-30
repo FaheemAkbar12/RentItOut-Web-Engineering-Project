@@ -3,12 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>RentItOut</title>
+    <title>Rent gear and share rides in Pakistan · RentItOut</title>
+    <meta
+      name="description"
+      content="Find gear to rent nearby, share a ride across Pakistan, or list your own items and spare seats on RentItOut."
+    />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/landing.css" />
   </head>
   <body data-page="index">
     <header></header>
-    <main><div class="skeleton" role="status">Loading RentItOut...</div></main>
+    <main class="landing">
+      <div class="welcome">
+        <img
+          src="./hero.webp"
+          alt="Friends taking a break beside a mountain lake"
+          fetchpriority="high"
+        />
+        <div>
+          <span class="kicker">Rentals &amp; rides across Pakistan</span>
+          <h1>Rent the gear.<br /><em>Share the ride.</em></h1>
+          <p>
+            Borrow a camera for the weekend or find a travel buddy heading your
+            way.
+          </p>
+          <div class="choices">
+            <a href="itemlisting.html"
+              >Browse rentals <span aria-hidden="true">↗</span></a
+            >
+            <a href="travel.html"
+              >Find a ride <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="landing-title">
+        <h2>What do you need?</h2>
+        <a href="home.html">Explore marketplace →</a>
+      </div>
+      <nav class="categories" aria-label="Browse rental categories">
+        <a href="itemlisting.html?q=camera"
+          ><img src="./camera.webp" alt="" />Cameras</a
+        >
+        <a href="itemlisting.html?q=camp"
+          ><img src="./tent.webp" alt="" />Camping gear</a
+        >
+        <a href="itemlisting.html?q=bicycle"
+          ><img src="./bike.webp" alt="" />Bicycles</a
+        >
+        <a href="itemlisting.html?q=drill"
+          ><img src="./drill.webp" alt="" />Power tools</a
+        >
+      </nav>
+      <div class="landing-title"><h2>How it works</h2></div>
+      <ol class="steps">
+        <li>
+          <h3>Find a match</h3>
+          Search by city and dates for gear, or choose your route and number of
+          seats.
+        </li>
+        <li>
+          <h3>Check the details</h3>
+          Review pickup times and the full price, including any deposit, before
+          you book.
+        </li>
+        <li>
+          <h3>Meet for pickup</h3>
+          Check your booking status in the dashboard. Once confirmed, message
+          the owner or driver to arrange pickup.
+        </li>
+      </ol>
+      <div class="share">
+        <div>
+          <h2>Got gear or a spare seat?</h2>
+          <p>Set your price and manage requests from your dashboard.</p>
+        </div>
+        <div class="choices">
+          <a href="add.html">List an item</a
+          ><a href="addride.html">Offer a ride</a>
+        </div>
+      </div>
+    </main>
     <footer>RentItOut &middot; Pakistan</footer>
     <output role="status" hidden></output>
     <dialog>

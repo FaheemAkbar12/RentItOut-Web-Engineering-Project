@@ -26,7 +26,7 @@ test("home search, responsive previews and catalog filters", async ({
       headers: { "Access-Control-Allow-Origin": "*" },
     });
   });
-  await page.goto("/");
+  await page.goto("/home.html");
   await expect(page.locator(".item-preview")).toHaveCount(4);
   await expect(page.locator(".ride-preview")).toHaveCount(3);
   await expect(page.locator(".ride-preview").first()).toContainText("2 seats");
