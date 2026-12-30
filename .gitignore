@@ -49,3 +49,10 @@ build/
 *.bak
 *.cache
 .env.backup
+
+original-local.zip
+.env.*
+!.env.example
+!package-lock.json
+playwright-report/
+test-results/

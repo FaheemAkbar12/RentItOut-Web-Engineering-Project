@@ -1,0 +1,456 @@
+.travel-page .rental-intro {
+  background:
+    linear-gradient(
+      90deg,
+      #042338 0%,
+      #063149db 35%,
+      #06263833 66%,
+      transparent 94%
+    ),
+    url("./hero.webp") center 41% / cover;
+}
+.travel-page .rental-intro p {
+  max-width: min(50%, 400px);
+}
+.route-search {
+  display: grid;
+  grid-template-columns:
+    1fr 44px 1fr minmax(170px, 0.95fr) minmax(78px, 0.5fr)
+    auto auto;
+  align-items: center;
+  gap: 12px;
+}
+.route-search label {
+  padding: 0 8px;
+  line-height: 1.4;
+  color: var(--accent);
+}
+.route-search .ride-date,
+.route-search .ride-seats {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+.route-search input {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  margin: 5px 0 0;
+}
+.travel-page .route-search input {
+  min-height: 30px;
+  height: 30px;
+  max-width: 100%;
+}
+.route-search #swap {
+  padding: 0;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 44px;
+}
+.route-search #swap:hover {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.travel-page #more-filters:not([hidden]) {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.travel-page #more-filters label {
+  grid-column: auto;
+}
+.route-shortcuts,
+.trip-info,
+.trip-info span,
+.journey,
+.journey-line div,
+.ride-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.route-shortcuts {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.route-shortcuts button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.route-shortcuts svg {
+  width: 16px;
+  color: var(--accent);
+}
+.route-shortcuts button:is(:hover, [aria-pressed="true"]) {
+  background: var(--tint);
+  border-color: var(--blue);
+  color: var(--accent);
+}
+.travel-page .rental-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ride-ticket {
+  margin: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 154px;
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 14px #07223007;
+}
+.ride-ticket:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.trip {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  min-width: 0;
+}
+.trip-info {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+.trip-info svg {
+  color: var(--accent);
+  width: 17px;
+}
+.seat-count {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 18px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.journey {
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 24px 0;
+  gap: 4px;
+}
+.ride-stop {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.ride-stop:last-child {
+  text-align: right;
+}
+.ride-stop strong {
+  font-size: clamp(16px, 1.5vw, 20px);
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+.ride-stop b {
+  line-height: 1.4;
+  font-size: 15px;
+}
+.ride-stop small,
+.journey-line,
+.trip-foot p,
+.ticket-price {
+  color: var(--muted);
+  font-size: 13px;
+  opacity: 1;
+}
+.journey-line {
+  flex: 0 0 23%;
+  text-align: center;
+  font-size: 12px;
+}
+.journey-line div {
+  gap: 4px;
+  color: var(--accent);
+}
+.journey-line div:before,
+.journey-line div:after {
+  content: "";
+  flex: 1;
+  border-top: 2px dotted var(--blue);
+}
+.trip-foot {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.trip-foot h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.trip-foot p {
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.trip-foot a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.trip-foot a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.ticket-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-left: 1px dashed var(--line);
+  background: var(--tint);
+  padding: 16px;
+  text-align: center;
+}
+.ticket-price strong {
+  display: block;
+  font-size: 21px;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.ticket-price small {
+  font-size: 12px;
+  opacity: 1;
+}
+.ride-cta {
+  background: var(--blue);
+  color: #072230;
+  padding: 10px 12px;
+  min-height: 44px;
+  white-space: nowrap;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.ride-cta svg {
+  width: 16px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ride-ticket {
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .ride-ticket:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #06253815;
+  }
+  .ride-ticket:hover .ride-cta {
+    background: #53cefa;
+  }
+}
+@media (max-width: 1150px) {
+  .travel-page .rental-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ride-ticket {
+    grid-template-columns: minmax(0, 1fr) 24%;
+  }
+  .trip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    column-gap: 22px;
+    align-items: center;
+  }
+  .trip-info {
+    grid-column: 1/-1;
+  }
+  .trip-foot {
+    margin: 0;
+    padding: 0 0 0 18px;
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+  .journey {
+    margin: 20px 0 4px;
+  }
+}
+@media (max-width: 1050px) {
+  .route-search {
+    grid-template-columns:
+      minmax(0, 1fr) 44px minmax(0, 1fr) minmax(170px, 0.9fr)
+      88px;
+  }
+  .route-search #filter-toggle {
+    grid-column: 1/4;
+  }
+  .route-search .rental-submit {
+    grid-column: 4/6;
+  }
+  .route-shortcuts button {
+    padding: 8px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 850px) {
+  .route-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 530px;
+    margin: auto;
+  }
+  .trip {
+    display: flex;
+    align-items: stretch;
+  }
+  .trip-foot {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+  .journey {
+    margin: 18px 0;
+  }
+  .travel-page #more-filters:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .travel-page #more-filters label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .travel-page .rental-intro {
+    background-position: 67% center;
+    background-image:
+      linear-gradient(90deg, #041f34ee, #06324eb0 55%, #06263833),
+      url("./hero.webp");
+  }
+  .travel-page .rental-intro p {
+    max-width: 67%;
+  }
+  .route-search {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    gap: 10px 5px;
+  }
+  .route-search .ride-date,
+  .route-search .ride-seats {
+    padding: 10px 5px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .route-search .ride-date {
+    grid-column: 1/3;
+  }
+  .route-search .ride-seats {
+    padding-left: 12px;
+  }
+  .route-search #filter-toggle {
+    grid-column: 1/2;
+    padding-inline: 4px;
+  }
+  .route-search .rental-submit {
+    grid-column: 2/4;
+  }
+  .route-search label {
+    padding-inline: 4px;
+  }
+  .ride-ticket {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+}
+@media (max-width: 600px) {
+  .travel-page .rental-intro p {
+    max-width: 85%;
+  }
+  .travel-page #filters {
+    width: 98%;
+    padding: 12px;
+  }
+  .route-shortcuts {
+    gap: 6px;
+  }
+  .route-shortcuts button {
+    font-size: 11px;
+    padding: 6px 3px;
+    gap: 4px;
+  }
+  .route-shortcuts svg {
+    width: 12px;
+  }
+  .ride-ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trip {
+    padding: 16px;
+  }
+  .ticket-price {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border: 0;
+    border-top: 1px dashed var(--line);
+    padding: 14px 16px;
+    text-align: left;
+    gap: 3px 8px;
+  }
+  .ticket-price strong {
+    display: inline;
+    font-size: 18px;
+  }
+  .ticket-price small {
+    grid-column: 1;
+  }
+  .ticket-price .ride-cta {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .travel-page .rental-toolbar select {
+    max-width: 55%;
+  }
+  .route-search #filter-toggle {
+    gap: 4px;
+  }
+}
+@media (max-width: 390px) {
+  .route-search {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .route-search .from-city,
+  .route-search .to-city {
+    grid-column: 1;
+  }
+  .route-search #swap {
+    grid-column: 2;
+    grid-row: 1/3;
+    transform: rotate(90deg);
+  }
+  .route-search .ride-date {
+    grid-column: 1;
+  }
+  .route-search .ride-seats {
+    padding-left: 0;
+  }
+  .route-search #filter-toggle,
+  .route-search .rental-submit {
+    grid-column: 1/-1;
+  }
+  .route-shortcuts button {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .ride-stop b {
+    font-size: 14px;
+  }
+  .ride-stop small {
+    font-size: 12px;
+  }
+  .trip-info {
+    font-size: 12px;
+  }
+  .trip-info span {
+    gap: 4px;
+  }
+}

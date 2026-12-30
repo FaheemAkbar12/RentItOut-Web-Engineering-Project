@@ -1,0 +1,13 @@
+# Storage and invariants
+
+Mongoose creates timestamped collections prefixed market_ using lowercase singular model names. User maps a unique Clerk subject to a local ObjectId. Listing holds item and ride variants, owner, image URLs and public IDs. Category provides suggestions. Booking links guest, owner and listing. Its ObjectId is the reference. Payment has one unique booking. Review is unique per booking and available to the completed booking guest. Public summaries aggregate visible reviews on demand. Favorite and Conversation use unique user/listing pairs. Message stores recipient and read time. Notification stores a user and relative link. Report links a complaint to a review. Audit records admin actions.
+
+New collections deliberately isolate legacy schemas. Inspect and map existing ownership, indexes, currency, media and booking status offline before any migration. Never import demo credentials. No migration or seeding runs at startup.
+
+## Defaults to approve
+
+- Dates represent Karachi midnight converted to UTC. A daily rental includes the first day and excludes the return day. Same-day starts are allowed. Maximum duration is 365 days. Pending requests do not hold dates. Owner approval writes the listing revision before checking overlap in the same transaction. Pending requests can be manually expired after their first day.
+- Rides use local departure and arrival fields. A reservation immediately confirms the requested seats. A guest can have one live reservation per ride. Transactions serialize inventory through the listing document. Cancellation before departure restores seats. Cancelling a posted ride cancels future reservations. Resolve open reservations before editing a listing.
+- Either party may cancel pending requests or confirmed bookings before start. Owners activate during the interval and complete at or after the end. Admins may cancel under the same time rules.
+- PKR whole rupees only. Base equals days or seats times price. Fee and tax are separately rounded percentages of base, each defaulting to zero. Deposit is added once. Owners can record cash received during active or completed bookings, deposit return after completion, or a full refund. Received totals exclude deposits and refunded records, include fees and taxes and do not represent net earnings. No money moves through the app.
+- MongoDB-backed photos are WebP files in market_listingphoto. Saves, replacements and archival update the photos in the listing transaction. Cloudinary objects are retained for manual reference checks when detached. New Cloudinary uploads receive best-effort cleanup on save failure.

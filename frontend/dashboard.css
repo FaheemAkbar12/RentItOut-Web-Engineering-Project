@@ -1,0 +1,426 @@
+.account-page {
+  --wash: color-mix(in srgb, var(--blue) 12%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --shade: 0 6px 24px #09294208;
+  & svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  & small {
+    opacity: 1;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+  }
+  & h3 {
+    margin: 3px 0;
+  }
+  & h2 {
+    margin: 0 0 15px;
+  }
+  & button,
+  & .owned-actions a {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  & .dashboard-tabs {
+    display: grid;
+    align-self: start;
+    margin: 0;
+    padding: 9px;
+  }
+  & .dashboard-tabs a,
+  .dash-intro a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  & #history {
+    margin: 0 0 18px;
+    gap: 12px;
+  }
+  & #history select {
+    height: 46px;
+    margin-top: 4px;
+    text-transform: capitalize;
+  }
+  & #history label {
+    flex: 1 1 0;
+  }
+  & #history button {
+    height: 46px;
+    padding-inline: 24px;
+  }
+  & [data-tab="mine"] #history label {
+    max-width: 260px;
+  }
+  & #rows > article {
+    margin: 0;
+    box-shadow: var(--shade);
+  }
+  & #rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  & [data-tab="mine"] #rows {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  }
+  & #rows > nav,
+  .dash-empty {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  & [data-tab="mine"] article {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+}
+.dash-intro {
+  background:
+    linear-gradient(100deg, #052135 10%, #073955ed 50%, #06385583),
+    url("./lake.webp") center 53% / cover;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px;
+  border-radius: 22px;
+  flex-wrap: wrap;
+  & h1 {
+    margin: 6px 0 0;
+    font-size: clamp(25px, 3vw, 36px);
+  }
+  & p {
+    color: #74dfff;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  & a {
+    background: var(--blue);
+    color: #062536;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  & a + a {
+    background: white;
+  }
+}
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 30px;
+  & a {
+    border-radius: 18px;
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    box-shadow: var(--shade);
+  }
+  & a:hover {
+    border-color: var(--blue);
+    text-decoration: none;
+  }
+  & strong {
+    display: block;
+    font-size: clamp(24px, 2.2vw, 32px);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 6px 0;
+    line-height: 1.3;
+  }
+  & .dash-icon {
+    float: right;
+    margin-left: 6px;
+  }
+  & a:nth-child(2) .dash-icon {
+    background: #eeeaff;
+    color: #6244bf;
+  }
+  & a:nth-child(3) .dash-icon {
+    background: #d9f8ec;
+    color: #087653;
+  }
+  & a:nth-child(4) .dash-icon {
+    background: #fff2d6;
+    color: #935400;
+  }
+}
+.dash-icon,
+.dash-empty svg {
+  background: var(--wash);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex: none;
+}
+.dash-switch {
+  display: none;
+}
+
+.account-page .dash-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 28px;
+}
+.booking-top,
+.booking-bottom,
+.owned-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.booking-top > div {
+  flex: 1;
+}
+.booking-state,
+.owned-image span {
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 24px;
+  padding: 5px 12px;
+  text-transform: capitalize;
+  background: var(--bg);
+  color: var(--muted);
+}
+.booking-state[data-state="pending"] {
+  background: #fff1cd;
+  color: #835300;
+}
+.booking-state:is([data-state="confirmed"], [data-state="completed"]) {
+  background: #d9f8ec;
+  color: #086447;
+}
+.booking-state[data-state="active"] {
+  background: var(--wash);
+  color: var(--accent);
+}
+.booking-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 0.8fr 1fr;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--bg);
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 16px;
+}
+.booking-body strong {
+  color: var(--accent);
+  font-size: 17px;
+}
+.booking-bottom {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  gap: 8px;
+}
+.booking-bottom small {
+  margin-right: auto;
+  font-size: 12px;
+}
+.booking-bottom button:not(:first-of-type),
+.owned-actions button {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.owned-link {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14px;
+}
+.owned-link:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+.owned-image {
+  height: 145px;
+  background: var(--wash);
+  color: var(--accent);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.owned-image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 0;
+}
+.owned-image span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: var(--paper);
+}
+.account-page .owned-image svg {
+  width: 52px;
+  height: 52px;
+  stroke-width: 1.3;
+}
+.owned-copy {
+  padding: 16px;
+}
+.owned-copy strong {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 18px;
+  color: var(--accent);
+}
+.owned-actions {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  justify-content: space-between;
+}
+.owned-actions a {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 0 18px;
+}
+.dash-empty {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 40px 10px;
+  text-align: center;
+}
+.account-page .dash-empty svg {
+  margin: 0 auto 16px;
+  padding: 10px;
+  width: 52px;
+  height: 52px;
+}
+.dash-empty a,
+.dash-empty button {
+  display: inline-block;
+  margin: 12px 8px 0;
+  padding: 10px 4px;
+}
+@media (max-width: 1050px) {
+  .account-page .dash-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .account-page .dashboard-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .account-page .dashboard-tabs a {
+    justify-content: center;
+  }
+  .dash-stats a {
+    padding: 14px;
+  }
+  .dash-stats .dash-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .dash-intro {
+    padding: 22px;
+  }
+  .booking-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .account-page {
+    margin-top: 16px;
+  }
+  .account-page .dashboard-tabs {
+    display: none;
+  }
+  .dash-switch {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    height: 48px;
+  }
+  .account-page #history {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .account-page #history select {
+    padding: 8px;
+  }
+  .account-page #rows > article:has(.booking-top) {
+    padding: 14px;
+  }
+  .booking-body {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .booking-bottom small {
+    width: 100%;
+  }
+  .booking-bottom button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .booking-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .booking-top > div {
+    min-width: 118px;
+  }
+  .dash-intro {
+    padding: 18px;
+    gap: 14px;
+  }
+  .dash-intro .row {
+    gap: 8px;
+  }
+  .account-page .dash-intro a {
+    padding: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .dash-stats a {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .dash-stats small {
+    font-size: 12px;
+  }
+  .dash-stats strong {
+    font-size: 22px;
+  }
+  .dash-stats .dash-icon {
+    float: right;
+    width: 24px;
+    height: 24px;
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+    margin: 0 0 6px;
+  }
+}
